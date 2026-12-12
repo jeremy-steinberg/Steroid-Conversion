@@ -1,42 +1,32 @@
 <!DOCTYPE html>
-
-<html lang="en">
+<html lang="en-NZ">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Steroid Conversion Calculator</title>
     <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
 </head>
 <body>
-    <div class="calculator">
-        <h1>Steroid Conversion Calculator</h1>
-        <div class="input-group">
-            <label for="amount">Dose:</label>
-            <input type="number" id="amount" placeholder="Enter amount">
-        </div>
-        <div class="input-group">
-            <label for="fromSteroid">From Steroid:</label>
-            <select id="fromSteroid">
-                <option value="Betamethasone">Betamethasone</option>
-                <option value="Dexamethasone">Dexamethasone</option>
-                <option value="Hydrocortisone">Hydrocortisone</option>
-                <option value="MethylPrednisoLONE">MethylPrednisoLONE</option>
-                <option value="Triamcinolone">Triamcinolone</option>
-            </select>
-        </div>
-        <div class="input-group">
-            <label for="toSteroid">To Steroid:</label>
-            <select id="toSteroid">
-                <option value="Betamethasone">Betamethasone</option>
-                <option value="Dexamethasone">Dexamethasone</option>
-                <option value="Hydrocortisone">Hydrocortisone</option>
-                <option value="MethylPrednisoLONE">MethylPrednisoLONE</option>
-                <option value="Triamcinolone">Triamcinolone</option>
-            </select>
-        </div>
-        <button onclick="calculate()">Convert</button>
-        <p id="result"></p>
+<main>
+    <h1>Steroid conversion calculator</h1>
+    <p>Compare approximate anti-inflammatory doses of oral or intravenous corticosteroids.</p>
+    <form id="converter">
+        <label>From steroid<select id="fromSteroid"></select></label>
+        <label>Dose (mg)<input id="amount" type="number" step="any" min="0" required></label>
+        <label>To steroid<select id="toSteroid"></select></label>
+        <button>Convert</button>
+    </form>
+    <p id="result" role="status"></p>
+    <h2 id="comparison">Steroid comparison</h2>
+    <p>Each reference dose has approximately the same glucocorticoid effect as 20 mg of hydrocortisone. Mineralocorticoid potency compares salt-retaining activity per milligram, with hydrocortisone set to 1.</p>
+    <div class="table-wrap" role="region" aria-labelledby="comparison" tabindex="0">
+        <table aria-labelledby="comparison">
+            <thead><tr><th scope="col">Steroid</th><th scope="col">Equivalent dose</th><th scope="col">Mineralocorticoid potency</th><th scope="col">Biological half-life</th></tr></thead>
+            <tbody id="reference"></tbody>
+        </table>
     </div>
-    <script src="script.js"></script>
+    <footer>Dose equivalents follow the <a href="https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=01bdc479-1f1f-af94-837c-12e7e861321a&amp;type=display">prednisone prescribing information (§2.4)</a>. Potencies and biological half-lives follow <a href="https://www.ncbi.nlm.nih.gov/books/NBK279156/table/adrenal_glucocorticoid-therapy-and-adrenal-suppression.T./">Endotext, Table 1</a>.</footer>
+</main>
 </body>
 </html>
